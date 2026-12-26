@@ -15,3 +15,9 @@ Stop only this service: `docker compose -p promptx-autoclip stop`. Data, logs an
 ## Tests
 
 From the repository root: `node --test src/api/autoclip.test.js` and `cd web && npm ci && npm run build`. The HTTP readiness test does not prove AI clipping quality or ASR availability.
+
+## Standalone Telegram bridge
+
+When the original PromptX bot process is not running, `npm run start:autoclip` runs a small independent Telegram worker with `/start`, `/autoclip`, `/status` and `/help` for the private AutoClip Studio. It does not invoke OpenAI, Hypit, or other paid providers. Set the actual `TELEGRAM_BOT_TOKEN` outside Git, `AUTOCLIP_EXPECTED_BOT_USERNAME`, and both AutoClip URLs. For private use, set `AUTOCLIP_ALLOWED_TELEGRAM_IDS` to operator Telegram IDs. An optional HTTPS `WEBAPP_URL` adds a real PromptX Mini App button. Never run both bridge and original polling bot with the same token. The bridge refuses mismatched identity, existing webhook or a competing poller; it never deletes webhooks, drops pending updates, or sends the AutoClip editor token. It is not the full legacy bot runtime.
+
+Tests: `node --test src/api/autoclip.test.js src/autoclip-telegram.test.js`.
