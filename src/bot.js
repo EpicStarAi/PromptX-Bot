@@ -5,6 +5,7 @@ import { dirname, join } from 'path';
 import { VIDEO_PRESETS, createVideoFromPrompt, createVideoVariants } from './api/hypit.js';
 import { generateImage, chatCompletion } from './api/ai.js';
 import dotenv from 'dotenv';
+import { autoClipWebUrl, getAutoClipStatus } from './api/autoclip.js';
 dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -171,6 +172,7 @@ bot.command('help', (ctx) => {
     `/tierlist [тема] — Топ-лист\n` +
     `/debate [тема] — Дебаты\n` +
     `/podcast [тема] — Подкаст\n` +
+    `/autoclip — Нарезка видео в AutoClip\n` +
     `/help — Эта справка\n\n` +
     `💡 *Как пользоваться?*\n` +
     `Нажми "Открыть приложение" в /start`,
@@ -178,7 +180,23 @@ bot.command('help', (ctx) => {
   );
 });
 
+// AutoClip uses a separately deployed private editor; no bot credentials are forwarded.
+bot.command('autoclip', async (ctx) => {
+  const url = autoClipWebUrl();
+  if (!url) return ctx.reply('AutoClip пока не настроен.');
+  const status = await getAutoClipStatus();
+  if (!status.available) return ctx.reply('AutoClip сейчас недоступен. Попробуй позже.');
+  return ctx.reply('✂️ AutoClip Studio — открой редактор для нарезки видео. Подключи Tailscale, если развёртывание частное.', {
+    reply_markup: new InlineKeyboard().url('Открыть AutoClip', url)
+  });
+});
+
 // ==================== API ROUTES (Express) ====================
+app.get('/api/autoclip/status', async (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json(await getAutoClipStatus());
+});
+
 
 app.get('/api/user/:id', (req, res) => {
   res.json({

@@ -62,6 +62,16 @@ export default function MainScreen({ onNavigate, user, tokens }) {
         <span className="tools-arrow">›</span>
       </div>
 
+      <button type="button" className="tools-card" onClick={() => onNavigate('autoclip')}
+        style={{ width: 'calc(100% - 32px)', textAlign: 'left' }}>
+        <div className="tools-icon">✂️</div>
+        <div className="tools-content">
+          <div className="tools-title">AutoClip Studio</div>
+          <div className="tools-desc">AI-нарезка, субтитры и вертикальные клипы</div>
+        </div>
+        <span className="tools-arrow">›</span>
+      </button>
+
       {/* Тренды • 82 шаблона */}
       <div className="trends-section-main">
         <div className="trends-header">
