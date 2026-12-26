@@ -1,0 +1,33 @@
+services:
+  autoclip:
+    build:
+      context: ./upstream
+      dockerfile: Dockerfile
+    image: promptx-autoclip:9ace3b93
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${AUTOCLIP_PORT:-18800}:8000"
+      - "${AUTOCLIP_BIND_IP}:${AUTOCLIP_PORT:-18800}:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+    environment:
+      DATABASE_URL: sqlite:///./data/autoclip.db
+      AUTOCLIP_DATA_DIR: /app/data
+      ENVIRONMENT: production
+      DEBUG: "false"
+      LOG_LEVEL: INFO
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      API_MODEL_NAME: ${API_MODEL_NAME}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+      AUTOCLIP_ALLOWED_HOSTS: ${AUTOCLIP_ALLOWED_HOSTS}
+      AUTOCLIP_API_TOKEN: ${AUTOCLIP_API_TOKEN}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 4
+      start_period: 60s
+    mem_limit: 3g
+    cpus: "2.0"

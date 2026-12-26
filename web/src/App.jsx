@@ -7,6 +7,7 @@ import Feed from './pages/Feed';
 import Presets from './pages/Presets';
 import Create from './pages/Create';
 import History from './pages/History';
+import AutoClip from './pages/AutoClip';
 import './App.css';
 
 const PAGES = {
@@ -17,7 +18,8 @@ const PAGES = {
   FEED: 'feed',
   PRESETS: 'presets',
   CREATE: 'create',
-  HISTORY: 'history'
+  HISTORY: 'history',
+  AUTOCLIP: 'autoclip'
 };
 
 function App() {
@@ -81,6 +83,8 @@ function App() {
         return <Presets onNavigate={navigate} tokens={tokens} setSelectedPreset={setSelectedPreset} />;
       case PAGES.CREATE:
         return <Create onNavigate={navigate} tokens={tokens} setTokens={setTokens} addToHistory={addToHistory} selectedPreset={selectedPreset} />;
+      case PAGES.AUTOCLIP:
+        return <AutoClip onNavigate={navigate} />;
       case PAGES.HISTORY:
         return <History onNavigate={navigate} history={history} setHistory={setHistory} />;
       default:

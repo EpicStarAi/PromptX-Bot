@@ -43,3 +43,6 @@ PromptX-Bot/
 npm install
 npm run dev
 ```
+
+## AutoClip Studio (опциональный модуль)
+AI-нарезка, кадрирование и субтитры через отдельное развёртывание AutoClip. Инструкция: [integrations/autoclip/README.md](integrations/autoclip/README.md).
